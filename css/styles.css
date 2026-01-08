@@ -1,0 +1,287 @@
+/* ==============================
+   styles.css - Premium Interaktif
+   ============================== */
+
+/* ----------------------------
+   Variabel Global
+---------------------------- */
+:root {
+  --primary-color: #0d8ba1;
+  --primary-color-dark: #0a6c85;
+  --secondary-color: #007bff;
+  --accent-color: #25d366;
+  --text-color: #333;
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+  --font-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ----------------------------
+   Base Styles
+---------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  line-height: 1.7;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding-top: 70px;
+  scroll-behavior: smooth;
+}
+
+/* ----------------------------
+   Headings
+---------------------------- */
+h1, h2, h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--primary-color-dark);
+}
+
+h1 { font-size: 2.8rem; letter-spacing: 1px; }
+h2 { font-size: 2rem; letter-spacing: 0.5px; }
+h4 { font-size: 1.2rem; }
+
+/* ----------------------------
+   Section Base
+---------------------------- */
+section {
+  padding: 70px 20px;
+}
+
+/* ----------------------------
+   Hero Section Gradient Animasi
+---------------------------- */
+.hero-section {
+  background: linear-gradient(270deg, #0d8ba1, #007bff, #25d366);
+  background-size: 600% 600%;
+  animation: gradientBG 15s ease infinite;
+  padding: 100px 20px;
+  text-align: center;
+  color: #fff;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ----------------------------
+   Buttons
+---------------------------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 12px 28px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ----------------------------
+   Cards Floating
+---------------------------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* ----------------------------
+   Accordion
+---------------------------- */
+.accordion-button {
+  font-weight: bold;
+}
+
+/* ----------------------------
+   WhatsApp Float Button Pulse
+---------------------------- */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.whatsapp-float {
+  position: fixed;
+  width: 55px;
+  height: 55px;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  animation: pulse 0.6s ease-in-out;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ----------------------------
+   Forms
+---------------------------- */
+input, textarea {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  padding: 12px 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 8px rgba(13,139,161,0.2);
+  outline: none;
+}
+
+/* ----------------------------
+   Navbar
+---------------------------- */
+.navbar.fixed-top {
+  z-index: 1030;
+  background-color: var(--primary-color);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.navbar a,
+.navbar-brand {
+  color: #fff !important;
+  transition: color var(--transition-speed) ease;
+}
+
+.navbar a:hover {
+  color: #ffd700 !important;
+}
+
+/* ----------------------------
+   Layanan Box Floating
+---------------------------- */
+.layanan-box {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+  animation: float 6s ease-in-out infinite;
+}
+
+.layanan-box:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* ----------------------------
+   Footer
+---------------------------- */
+footer {
+  background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius);
+}
+
+/* ----------------------------
+   Tentang Kami Section
+---------------------------- */
+#tentang .container {
+  text-align: center;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 32px;
+  color: var(--primary-color-dark);
+}
+
+/* Hover gambar interaktif */
+.about-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about-content .image img {
+  max-width: 400px;
+  height: auto;
+  border-radius: var(--border-radius);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.about-content .image img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  filter: brightness(1.05);
+}
+
+.about-content .text {
+  max-width: 500px;
+  text-align: justify;
+}
+
+.about-content .text p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+/* ----------------------------
+   Responsiveness
+---------------------------- */
+@media (max-width: 992px) {
+  .about-content { gap: 30px; }
+  .section-title { font-size: 28px; }
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-content .image img { max-width: 100%; }
+  .section-title { font-size: 24px; }
+}
